@@ -1,21 +1,42 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "session-title",
   "displayName": "Session Title",
   "version": "0.1.0",
-  "description": "Antigravity 新会话规范命名插件：首轮对话自动将标题设为 MMDD｜类型｜主题，支持手动或批量规范重命名。",
+  "description": "新会话规范命名插件（兼容 Antigravity IDE 与 Kettu）：自动将主会话标题设为 MMDD｜类型｜主题，支持手动或批量规范重命名。",
   "author": {
     "name": "Oct1AtJoe",
     "url": "https://github.com/Oct1AtJoe"
   },
   "homepage": "https://github.com/Oct1AtJoe/antigravity-session-title",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Oct1AtJoe/antigravity-session-title"
-  },
+  "repository": "https://github.com/Oct1AtJoe/antigravity-session-title",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "按规范重命名当前会话标题",
     "检查最近会话的标题是否符合 MMDD｜类型｜主题 规范",
     "说明 session-title 插件的命名规则与 8 种类型判定顺序"
-  ]
+  ],
+  "extensions": {
+    "sh.kettu": {
+      "format": 1,
+      "category": "productivity",
+      "title": {
+        "en": "Session Title",
+        "zh-CN": "会话规范命名"
+      },
+      "description": {
+        "en": "Automatically enforces MMDD｜Type｜Topic naming for top-level Kettu sessions via rename_session.",
+        "zh-CN": "在发消息前检查主会话标题，未按 MMDD｜类型｜主题 命名时自动提示并引导调用 rename_session 规范命名。"
+      },
+      "script": "./sh.kettu/main.js",
+      "api": 1,
+      "permissions": [
+        "prompt.attach",
+        "sessions.summary"
+      ],
+      "events": [
+        "session.beforeSend"
+      ]
+    }
+  }
 }
